@@ -1,0 +1,25 @@
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: Oracle-JP-OSAKA
+    type: hysteria2
+    server: 129.225.147.32
+    port: 11101
+    password: 3f3e98e1-e15e-4a85-91df-c317cf4eb68a
+    skip-cert-verify: true
+    pinSHA256: EC48A13D2AD06AA8176EEA846654229B17669851AD43979F288E1482D71D3F87
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - Oracle-JP-OSAKA
+      - DIRECT
+
+rules:
+  - MATCH,PROXY
